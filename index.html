@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabian Shield Mineral Archive | Aqaba Geological Lab - Adam Al-Bashayreh</title>
+  <style>
+    :root {
+      --bg-deep: #080a0f; --bg-surface: #11151f; --bg-card: #161b26; --bg-card-hover: #1d2433;
+      --gold: #e0a952; --gold-bright: #f8ca77; --teal: #38bdf8; --emerald: #34d399; --rose: #fb7185;
+      --text-main: #f8fafc; --text-muted: #94a3b8; --border: #252d3d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-deep); color: var(--text-main); line-height: 1.75; }
+    .lang-gate {
+      position: fixed; inset: 0; background: #07090e; display: flex;
+      justify-content: center; align-items: center; z-index: 2000; padding: 1.5rem;
+    }
+    .lang-gate.hidden { display: none !important; }
+    .lang-box {
+      background: linear-gradient(145deg, #161d2c 0%, #0e121b 100%);
+      border: 1.5px solid var(--gold); border-radius: 24px; padding: 2.5rem 2rem;
+      max-width: 520px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+    .lang-box h2 { color: #fff; font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .lang-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.8rem; }
+    .lang-choices { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .lang-choice-btn {
+      flex: 1; min-width: 170px; padding: 1rem 1.5rem; border-radius: 16px;
+      border: 1.5px solid var(--gold); background: rgba(224,169,82,0.12);
+      color: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-choice-btn:hover { background: var(--gold); color: #080a0f; }
+    .top-bar {
+      background: #0c0f17; border-bottom: 1px solid var(--border); padding: 0.7rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;
+      font-size: 0.86rem; color: var(--text-muted);
+    }
+    .top-bar strong { color: var(--gold); }
+    .switch-lang-btn {
+      background: var(--bg-card); border: 1px solid var(--gold); color: var(--gold-bright);
+      padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .switch-lang-btn:hover { background: var(--gold); color: #080a0f; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+    .hero-card {
+      margin: 1.8rem 0; background: linear-gradient(145deg, #161d2c 0%, #0e121b 100%);
+      border: 1.5px solid rgba(224,169,82,0.45); border-radius: 22px; padding: 2.2rem;
+    }
+    .lab-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .badge-pill {
+      background: rgba(224,169,82,0.14); color: var(--gold-bright); border: 1px solid rgba(224,169,82,0.4);
+      padding: 0.3rem 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+    }
+    .badge-pill.blue { background: rgba(56,189,248,0.12); color: var(--teal); border-color: rgba(56,189,248,0.35); }
+    .badge-pill.green { background: rgba(52,211,153,0.12); color: var(--emerald); border-color: rgba(52,211,153,0.35); }
+    .hero-title { font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem; }
+    .hero-title span { color: var(--gold); font-size: 1.15rem; font-weight: 600; margin: 0 0.4rem; }
+    .cred-row { display: flex; gap: 0.7rem; flex-wrap: wrap; margin: 1rem 0 1.4rem; }
+    .cred-chip { background: #0d1119; border: 1px solid var(--border); padding: 0.4rem 0.95rem; border-radius: 999px; font-size: 0.88rem; }
+    .cred-chip strong { color: var(--gold-bright); }
+    .goals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; padding-top: 1.3rem; border-top: 1px solid var(--border); }
+    .goal-box { background: #0b0e15; border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem; }
+    .goal-box h3 { color: var(--gold); font-size: 1rem; margin-bottom: 0.35rem; }
+    .goal-box p { color: var(--text-muted); font-size: 0.9rem; }
+    .main-tabs {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1.5rem 0 2rem;
+      background: var(--bg-surface); padding: 0.6rem; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1; min-width: 200px; background: transparent; color: var(--text-muted);
+      border: none; padding: 0.75rem 1.2rem; border-radius: 999px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #080a0f; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .search-input {
+      width: 100%; padding: 0.95rem 1.3rem; border-radius: 999px; background: var(--bg-card);
+      border: 1px solid rgba(224,169,82,0.35); color: #fff; font-size: 0.98rem; outline: none; margin-bottom: 1rem;
+    }
+    .filter-row { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+    .filter-pill {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer; font-size: 0.88rem;
+    }
+    .filter-pill.active { background: var(--gold); color: #080a0f; border-color: var(--gold); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.6rem; margin-bottom: 3.5rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+    }
+    .card:hover { border-color: var(--gold); background: var(--bg-card-hover); }
+    .card-img-box { height: 230px; background: #07090e; position: relative; }
+    .card-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-tags { position: absolute; top: 10px; right: 10px; left: 10px; display: flex; justify-content: space-between; pointer-events: none; gap: 0.4rem; }
+    .img-tag { background: #0c0f17; border: 1px solid rgba(224,169,82,0.55); color: var(--gold-bright); padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .img-tag.loc { border-color: rgba(56,189,248,0.5); color: var(--teal); }
+    /* Gallery Arrows */
+    .slide-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(8, 10, 15, 0.82); color: var(--gold-bright);
+      border: 1px solid rgba(224, 169, 82, 0.6); width: 34px; height: 34px;
+      border-radius: 50%; font-size: 1rem; font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; z-index: 5;
+    }
+    .slide-arrow:hover { background: var(--gold); color: #080a0f; }
+    .slide-arrow.prev { left: 10px; }
+    .slide-arrow.next { right: 10px; }
+    .slide-counter {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: rgba(8, 10, 15, 0.85); color: #fff; border: 1px solid var(--border);
+      padding: 0.15rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; z-index: 5;
+    }
+    .card-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .cat-label { font-size: 0.8rem; color: var(--emerald); font-weight: 700; margin-bottom: 0.2rem; }
+    .card-title { font-size: 1.18rem; color: #fff; margin-bottom: 0.15rem; }
+    .sci-name { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.85rem; }
+    .ba-strip { background: #0d111a; border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.85rem; margin-bottom: 0.9rem; font-size: 0.85rem; flex: 1; }
+    .ba-line { margin-bottom: 0.35rem; color: #cbd5e1; }
+    .ba-dot-before { color: var(--rose); font-weight: 700; }
+    .ba-dot-after { color: var(--emerald); font-weight: 700; }
+    .card-footer-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+    .mini-pill { background: #0b0e15; border: 1px solid var(--border); padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.77rem; color: var(--text-muted); }
+    .section-header { margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .section-header h2 { color: var(--gold-bright); font-size: 1.55rem; margin-bottom: 0.3rem; }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.3rem; margin-bottom: 2.2rem; }
+    .guide-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; }
+    .guide-card.gold-border { border-top: 3px solid var(--gold); }
+    .guide-card.teal-border { border-top: 3px solid var(--teal); }
+    .guide-card.emerald-border { border-top: 3px solid var(--emerald); }
+    .guide-card h3 { color: #fff; font-size: 1.12rem; margin-bottom: 0.6rem; }
+    .guide-card ul { list-style: none; }
+    .guide-card li { position: relative; padding-inline-start: 1.1rem; margin-bottom: 0.55rem; font-size: 0.91rem; color: #cbd5e1; }
+    .guide-card li::before { content: "•"; position: absolute; inset-inline-start: 0; color: var(--gold); font-weight: bold; }
+    .soil-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 1.5rem; margin-bottom: 2rem; }
+    .soil-row { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .soil-row:last-child { border-bottom: none; }
+    .soil-swatch { padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; min-width: 190px; text-align: center; }
+    .swatch-red { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .swatch-yellow { background: rgba(234,179,8,0.18); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
+    .swatch-green { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .soil-info { flex: 1; min-width: 240px; font-size: 0.92rem; color: #e2e8f0; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(4,6,10,0.88); display: none; justify-content: center; align-items: center; padding: 1rem; z-index: 1000; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--bg-surface); border: 1.5px solid var(--gold); border-radius: 20px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 14px; inset-inline-end: 14px; background: #080a0f; color: #fff; border: 1px solid var(--border); width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; z-index: 10; }
+    .modal-img-wrap { position: relative; background: #000; }
+    .modal-img { width: 100%; max-height: 360px; object-fit: contain; background: #000; display: block; }
+    .modal-body { padding: 1.8rem; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; margin: 1.1rem 0; }
+    .spec-bubble { background: var(--bg-card); border: 1px solid var(--border); padding: 0.75rem 1rem; border-radius: 12px; }
+    .spec-bubble span { display: block; font-size: 0.76rem; color: var(--text-muted); }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.1rem 0; }
+    .compare-card { background: #0c0f17; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+    .compare-card.before { border-top: 3px solid var(--rose); }
+    .compare-card.after { border-top: 3px solid var(--emerald); }
+    .detail-block { margin-top: 1.1rem; }
+    .detail-block h4 { color: var(--gold); margin-bottom: 0.35rem; font-size: 1rem; }
+    footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; background: #0a0d13; }
+  </style>
+</head>
+<body>
+<div class="lang-gate" id="langGate">
+  <div class="lang-box">
+    <h2>اختر لغة الموسوعة • Choose Language</h2>
+    <p>اصطياد أرشيف الدرع العربي للمعادن | مختبر العقبة الجيولوجي<br>Arabian Shield Mineral Archive | Aqaba Geological Lab</p>
+    <div class="lang-choices">
+      <button type="button" class="lang-choice-btn" id="btnAr">العربية (Arabic)</button>
+      <button type="button" class="lang-choice-btn" id="btnEn">English (الإنجليزية)</button>
+    </div>
+  </div>
+</div>
+<div class="top-bar">
+  <span id="topBarTitle"></span>
+  <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+    <span id="topBarLoc"></span>
+    <button type="button" class="switch-lang-btn" id="toggleLangBtn"></button>
+  </div>
+</div>
+<div class="container">
+  <header class="hero-card">
+    <div class="lab-badges">
+      <span class="badge-pill" id="badge1"></span>
+      <span class="badge-pill blue" id="badge2"></span>
+      <span class="badge-pill green" id="badgeGeo"></span>
+    </div>
+    <h1 class="hero-title" id="heroName"></h1>
+    <div class="cred-row" id="credRow"></div>
+    <div class="goals-grid">
+      <div class="goal-box"><h3 id="goal1Title"></h3><p id="goal1Desc"></p></div>
+      <div class="goal-box"><h3 id="goal2Title"></h3><p id="goal2Desc"></p></div>
+    </div>
+  </header>
+  <nav class="main-tabs">
+    <button type="button" class="tab-btn active" data-tab="encyclopedia" id="tabBtn1"></button>
+    <button type="button" class="tab-btn" data-tab="academy" id="tabBtn2"></button>
+    <button type="button" class="tab-btn" data-tab="lab" id="tabBtn3"></button>
+  </nav>
+  <section id="tab-encyclopedia" class="tab-panel active">
+    <input type="text" id="searchInput" class="search-input" />
+    <div class="filter-row" id="filterRow"></div>
+    <div class="grid" id="rockGrid"></div>
+  </section>
+  <section id="tab-academy" class="tab-panel"></section>
+  <section id="tab-lab" class="tab-panel"></section>
+</div>
+<footer id="footerText"></footer>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeModal">✕</button>
+    <div class="modal-img-wrap" id="modalImgWrap">
+      <img src="" alt="" class="modal-img" id="modalImg" />
+    </div>
+    <div class="modal-body">
+      <div class="cat-label" id="modalCat"></div>
+      <h2 id="modalTitle" style="color:#fff; font-size:1.45rem;"></h2>
+      <div class="sci-name" id="modalSci"></div>
+      <div class="specs-grid" id="modalSpecs"></div>
+      <div class="compare-grid">
+        <div class="compare-card before"><h5 id="modalBeforeTitle"></h5><p id="modalBefore"></p></div>
+        <div class="compare-card after"><h5 id="modalAfterTitle"></h5><p id="modalAfter"></p></div>
+      </div>
+      <div class="detail-block"><h4 id="modalOriginTitle"></h4><p id="modalOrigin"></p></div>
+      <div class="detail-block"><h4 id="modalTreatTitle"></h4><p id="modalTreatment"></p></div>
+    </div>
+  </div>
+</div>
+<script>
+let currentLang = 'ar';
+let currentFilter = 'all';
+let activeModalItem = null;
+let activeModalIdx = 0;
+
+function getPlaceholderSVG(label) {
+  const txt = currentLang === 'ar' ? ('بانتظار الصورة: ' + label) : ('Awaiting Photo: ' + label);
+  const svg = '<svg xmlns="http://w3.org" width="400" height="220"><rect width="400" height="220" fill="#0d111a"/><text x="200" y="115" fill="#e0a952" font-family="sans-serif" font-size="14" text-anchor="middle">' + txt + '</text></svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const uiText = {
+  ar: {
+    topBarTitle: "<strong>اصطياد أرشيف الدرع العربي للمعادن</strong> • مختبر العقبة الجيولوجي",
+    topBarLoc: "الموقع: المملكة الأردنية الهاشمية — محافظة العقبة",
+    toggleBtn: "Switch to English",
+    badge1: "اصطياد أرشيف الدرع العربي للمعادن",
+    badge2: "مختبر العقبة الجيولوجي",
+    badgeGeo: "الأردن • محافظة العقبة (الدرع العربي النوبي)",
+    heroName: "آدم البشايرة <span>| الباحث الميداني</span>",
+    creds: ["العمر: <strong>14 عاماً</strong>", "الصف: <strong>التاسع</strong>", "الخبرة: <strong>كتاب علوم الأرض والتطبيق الميداني</strong>", "الموقع: <strong>العقبة (منتزه الدرب والبيئات البركانية)</strong>"],
+    goal1Title: "الهدف الأول: توثيق الاكتشافات قبل وبعد",
+    goal1Desc: "توثيق كيف تبدو الصخور النادرة مغطاة بالطين في الطبيعة وكيف تتحول بعد التنظيف والصقل إلى عينات متحفية مفحوصة.",
+    goal2Title: "الهدف الثاني: تعليم قوانين الصيد الميداني",
+    goal2Desc: "تعليم الزوار قوانين اصطياد البلورات السداسية النظيفة والأحجار الكريمة والصخور ذات الألوان المتدرجة والعروق النادرة.",
+    tab1: "1. موسوعة العينات الموثقة (10)", tab2: "2. قوانين اصطياد الصخور", tab3: "3. دليل المختبر والفحص",
+    searchPlaceholder: "ابحث بالاسم، المكان، أو الصلابة...",
+    filters: [
+      { id: "all", label: "الكل (10)" }, { id: "gem", label: "أحجار شبه كريمة" },
+      { id: "metallic", label: "خامات فلزية" }, { id: "metamorphic", label: "صخور متحولة" },
+      { id: "igneous", label: "صخور نارية" }, { id: "sedimentary", label: "صخور رسوبية" }
+    ],
+    beforeLabel: "قبل:", afterLabel: "بعد:", rarityLabel: "ندرة", hardnessLabel: "الصلابة", streakLabel: "الحكاكة", locationLabel: "الموقع",
+    modalBeforeTitle: "كيف كان الحجر قبل التنظيف؟", modalAfterTitle: "كيف أصبح بعد المعالجة ونقطة الجذب؟",
+    modalOriginTitle: "التحليل الجيولوجي والنشأة", modalTreatTitle: "طريقة التنظيف والمعالجة",
+    footer: "جميع الحقوق محفوظة لـ <strong>آدم البشايرة</strong> • الأردن — محافظة العقبة"
+  },
+  en: {
+    topBarTitle: "<strong>Arabian Shield Mineral Archive</strong> • Aqaba Geological Lab",
+    topBarLoc: "Location: Jordan — Aqaba Governorate",
+    toggleBtn: "التبديل إلى العربية",
+    badge1: "Arabian Shield Mineral Archive",
+    badge2: "Aqaba Geological Lab",
+    badgeGeo: "Jordan • Aqaba Governorate (Arabian-Nubian Shield)",
+    heroName: "Adam Al-Bashayreh <span>| Field Researcher</span>",
+    creds: ["Age: <strong>14 Years</strong>", "Grade: <strong>9th Grade</strong>", "Experience: <strong>Earth Sciences & Field Testing</strong>", "Region: <strong>Aqaba (Al-Darb & Volcanic Zones)</strong>"],
+    goal1Title: "Mission 1: Before & After Archive",
+    goal1Desc: "Documenting how rare rocks look raw in nature and how they transform after cleaning and polishing into museum specimens.",
+    goal2Title: "Mission 2: Field Prospecting Laws",
+    goal2Desc: "Teaching visitors how to hunt clear hexagonal quartz crystals, gemstones, and banded/veined rare rocks.",
+    tab1: "1. Specimens Encyclopedia (10)", tab2: "2. Rockhounding Laws", tab3: "3. Home Lab Protocol",
+    searchPlaceholder: "Search by name, location, or hardness...",
+    filters: [
+      { id: "all", label: "All (10)" }, { id: "gem", label: "Semi-Precious Gems" },
+      { id: "metallic", label: "Metallic Ores" }, { id: "metamorphic", label: "Metamorphic" },
+      { id: "igneous", label: "Igneous" }, { id: "sedimentary", label: "Sedimentary" }
+    ],
+    beforeLabel: "Before:", afterLabel: "After:", rarityLabel: "Rarity", hardnessLabel: "Hardness", streakLabel: "Streak", locationLabel: "Location",
+    modalBeforeTitle: "Raw State Before Cleaning", modalAfterTitle: "After Processing & Key Attraction",
+    modalOriginTitle: "Geological Formation", modalTreatTitle: "Cleaning & Polishing Method",
+    footer: "All Rights Reserved to <strong>Adam Al-Bashayreh</strong> • Jordan — Aqaba Governorate"
+  }
+};
+
+// Notice: Each item now has an "images" array! Add extra image names inside the brackets anytime.
+const specimens = [
+  { id: 1, category: "gem", rarity: "8.0/10", images: ["images/chalcedony.jpg", "images/chalcedony-2.jpg"],
+    ar: { title: "الكالسيدوني / العقيق الشبكي الشفاف", sciName: "Translucent Web Chalcedony (SiO2)", categoryLabel: "حجر شبه كريم خام", location: "العقبة — الصخور النارية", hardness: "7", streak: "أبيض", shortBefore: "حجر صغير أصفر باهت ومغبّر مدفون.", shortAfter: "نصف شفاف يمرر الضوء ويُظهر شبكة داخلية.", beforeClean: "كان لونه أصفر باهتاً وحجمه صغيراً، وعُثر عليه محفوراً تحت الصخور النارية.", afterClean: "نقطة الجذب: لمعانه ونصف شفافيته التي تسمح بمرور الضوء وإظهار شبكة داخلية.", origin: "ترسيب محاليل السيليكا داخل فجوات بركانية قديمة.", treatment: "تنظيف لطيف بالماء والصابون بالفرشاة." },
+    en: { title: "Translucent Web Chalcedony / Agate", sciName: "Translucent Web Chalcedony (SiO2)", categoryLabel: "Raw Semi-Precious Gem", location: "Aqaba — Volcanic Zone", hardness: "7", streak: "White", shortBefore: "Small dull pale-yellow stone buried in rocks.", shortAfter: "Translucent waxy stone revealing an internal web.", beforeClean: "Found buried beneath volcanic rocks as a small pale-yellow dusty stone.", afterClean: "Key Attraction: Waxy luster and translucency revealing an intricate spiderweb pattern under light.", origin: "Silica-rich fluids precipitating inside volcanic cavities.", treatment: "Gentle washing with soapy water and soft brush." }
+  },
+  { id: 2, category: "metallic", rarity: "7.0/10", images: ["images/magnetite.jpg", "images/magnetite-2.jpg"],
+    ar: { title: "صخر الديابيز الغني بالماجنتيت + البرادة", sciName: "Magnetite-Rich Diabase (Fe3O4)", categoryLabel: "خام فلزي مغناطيسي", location: "العقبة — منتزه الدرب", hardness: "6.5-7", streak: "أسود", shortBefore: "حجر ترابي بني مغبر في الميدان.", shortAfter: "يمسك المغناطيس في الهواء + برادة مفصولة.", beforeClean: "كان يبدو مجرد حجر ترابي بني مغبر.", afterClean: "نقطة الجذب: وزنه الثقيل ومغناطيسيته القوية مع فصل برادة ماجنتيت نقية منه.", origin: "تمعدن حديدي في صخور الدرع العربي القاعدية.", treatment: "غسيل بالماء والصابون وتجفيف فوري." },
+    en: { title: "Magnetite-Rich Diabase + Iron Filings", sciName: "Magnetite-Rich Diabase (Fe3O4)", categoryLabel: "Magnetic Metallic Ore", location: "Aqaba — Al-Darb Park", hardness: "6.5-7", streak: "Black", shortBefore: "Dusty brown earthy rock in the field.", shortAfter: "Holds magnets suspended + extracted pure filings.", beforeClean: "Looked like an ordinary dusty brown earthy rock.", afterClean: "Key Attraction: Strong magnetism holding magnets in mid-air, paired with extracted magnetite powder.", origin: "Iron mineralization within Arabian Shield mafic rocks.", treatment: "Washed with soapy water and dried immediately." }
+  },
+  { id: 3, category: "metamorphic", rarity: "7.0/10", images: ["images/epidote-vein.jpg", "images/epidote-vein-2.jpg"],
+    ar: { title: "الإيبيدوزيت ذو قشرة البروكلي والعرق الفستقي", sciName: "Botryoidal Epidote Vein", categoryLabel: "صخر متحول حرارياً", location: "العقبة — الصخور النارية", hardness: "7", streak: "رمادي مخضر", shortBefore: "صخر داكن بتعرجات سطحية مغبرة.", shortAfter: "عرق أخضر فستقي عريض وقشرة عنقودية.", beforeClean: "صخر بركاني داكن بتعرجات مغبرة تخفي العرق.", afterClean: "نقطة الجذب: عرق ضخم أخضر فستقي تتفرع منه خطوط دقيقة مع قشرة تشبه البروكلي.", origin: "سوائل مائية حارة مشبعة بالسيليكا والحديد داخل شقوق بركانية.", treatment: "تنظيف بالماء والصابون بالفرشاة." },
+    en: { title: "Botryoidal Epidote Vein (Broccoli Crust)", sciName: "Botryoidal Epidote Vein", categoryLabel: "Metamorphic Rock", location: "Aqaba — Volcanic Zone", hardness: "7", streak: "Greenish-Grey", shortBefore: "Dark volcanic rock with dusty ridges.", shortAfter: "Wide pistachio-green vein & botryoidal crust.", beforeClean: "Dark volcanic rock with dusty ridges hiding the green vein.", afterClean: "Key Attraction: Wide pistachio-green epidote vein with branching veinlets and broccoli-like crust.", origin: "Hot hydrothermal fluids surging through volcanic fractures.", treatment: "Cleaned with soapy water and brush." }
+  },
+  { id: 4, category: "metamorphic", rarity: "7.0/10", images: ["images/epidosite-large.jpg"],
+    ar: { title: "صخر الإيبيدوزيت الأخضر الكتلي (2 كغم)", sciName: "Massive Silicified Epidosite", categoryLabel: "صخر متحول حرارياً", location: "العقبة — الصخور النارية", hardness: "7", streak: "رمادي مخضر", shortBefore: "صخرة كبيرة بوجه أخضر باهت.", shortAfter: "كتلة ثقيلة (2 كغم) بلون أخضر زيتي كامل.", beforeClean: "صخرة كبيرة ذات وجه علوي أخضر خفيف وقاعدة داكنة.", afterClean: "نقطة الجذب: وزنها الثقيل جداً (2 كغم) ولونها الأخضر العشبي والزيتي الكامل.", origin: "تحول مائي حراري شامل استبدل معادن الصخر بالإبيدوت.", treatment: "تنظيف عميق بالماء والصابون والفرشاة." },
+    en: { title: "Massive Green Epidosite (2 kg)", sciName: "Massive Silicified Epidosite", categoryLabel: "Metamorphic Rock", location: "Aqaba — Volcanic Zone", hardness: "7", streak: "Greenish-Grey", shortBefore: "Large rock with faint green top face.", shortAfter: "Heavy 2 kg block with full olive-green color.", beforeClean: "Heavy boulder with a faint green shimmer on top and dark base.", afterClean: "Key Attraction: Exceptional 2 kg weight, rich green color throughout, and hardness 7.", origin: "Complete hydrothermal replacement by dense epidote and silica.", treatment: "Deep-cleaned with soapy water and brush." }
+  },
+  { id: 5, category: "gem", rarity: "7.0/10", images: ["images/jasper.jpg", "images/jasper-2.jpg"],
+    ar: { title: "اليشب البريشي العنابي ذو العرق الأسود", sciName: "Polychrome Brecciated Jasper (SiO2)", categoryLabel: "حجر شبه كريم / زينة", location: "العقبة — منتزه الدرب", hardness: "7", streak: "أبيض", shortBefore: "حجرة طينية ملتصقة بها أحجار صغيرة.", shortAfter: "ألوان عنابية وبيج مخططة بعرق أسود.", beforeClean: "حجرة طينية ملتصقة بها أحجار صغيرة تخفي ألوانها.", afterClean: "نقطة الجذب: تنعيم حوافه الطبيعي وظهور ألوانه العنابية والبيج بعد الغسيل.", origin: "تكسّر تكتوني وإعادة التحام بالسيليكا وأكاسيد المنغنيز.", treatment: "تنظيف بالماء والصابون وتلميع يدوي." },
+    en: { title: "Polychrome Brecciated Jasper", sciName: "Polychrome Brecciated Jasper (SiO2)", categoryLabel: "Semi-Precious Stone", location: "Aqaba — Al-Darb Park", hardness: "7", streak: "White", shortBefore: "Mud-coated stone with small pebbles stuck on it.", shortAfter: "Burgundy and beige mosaic with a black vein.", beforeClean: "Muddy cobble with small stones clinging to its surface.", afterClean: "Key Attraction: Smooth edges and burgundy-beige brecciated patterns healed by silica.", origin: "Tectonic fracturing healed by hydrothermal silica and manganese fluids.", treatment: "Washed with soap and brush, then hand-polished." }
+  },
+  { id: 6, category: "igneous", rarity: "7.0/10", images: ["images/basalt.jpg"],
+    ar: { title: "البازلت اللوزي ذو الفراغات البرتقالية", sciName: "Amygdaloidal Basalt", categoryLabel: "صخر ناري بركاني", location: "العقبة — منتزه الدرب", hardness: "7", streak: "رمادي فاتح", shortBefore: "حجر طيني في الماء غير واضح.", shortAfter: "فراغات مكتملة بلون برتقالي جذاب.", beforeClean: "كان حجراً طينياً مغطى بالأتربة في الماء.", afterClean: "نقطة الجذب: اكتمال امتلاء الفراغات باللون البرتقالي وسط السواد البركاني.", origin: "فقاعات بركانية امتلأت بمعادن الزيوليت والفلسبار البرتقالي.", treatment: "غسيل بالماء والصابون وتلميع." },
+    en: { title: "Amygdaloidal Basalt (Orange Fillings)", sciName: "Amygdaloidal Basalt", categoryLabel: "Volcanic Rock", location: "Aqaba — Al-Darb Park", hardness: "7", streak: "Light Grey", shortBefore: "Mud-covered stone in wet soil.", shortAfter: "Filled vibrant orange amygdules in dark basalt.", beforeClean: "Found as a muddy stone in damp soil.", afterClean: "Key Attraction: Completely filled cavities displaying bright orange crystals against dark basalt.", origin: "Gas vesicles filled by secondary zeolite and feldspar fluids.", treatment: "Cleaned with soapy water and polished." }
+  },
+  { id: 7, category: "metallic", rarity: "6.5/10", images: ["images/hematite.jpg"],
+    ar: { title: "الهيماتيت المعدني الكثيف المصقول", sciName: "Dense Specular Hematite (Fe2O3)", categoryLabel: "خام فلزي حديدي", location: "العقبة — الصخور النارية", hardness: "6.5-7", streak: "أحمر كرزي", shortBefore: "صخر أحمر داكن بقشرة مطفية.", shortAfter: "سطح مصقول يتوهج بالأحمر تحت الضوء.", beforeClean: "صخر أحمر داكن بقشرة خشنة مطفية.", afterClean: "نقطة الجذب: تحوّل سطحه المصقول للأحمر العميق تحت الضوء المباشر.", origin: "تركز أكسيد الحديد الأحمر في أرضية سيليسية.", treatment: "حفّ بالماء على البلاطة وتلميع." },
+    en: { title: "Polished Dense Specular Hematite", sciName: "Dense Specular Hematite (Fe2O3)", categoryLabel: "Iron Metallic Ore", location: "Aqaba — Volcanic Zone", hardness: "6.5-7", streak: "Cherry Red", shortBefore: "Dark red rock with matte oxidation rind.", shortAfter: "Polished face glowing deep red under direct light.", beforeClean: "Dull dark purplish-red rock with rough rind.", afterClean: "Key Attraction: Polished surface shifting from steel-black to deep blood-red under light.", origin: "Concentration of iron oxide in silicified volcanic matrix.", treatment: "Wet-ground on slab and hand-polished." }
+  },
+  { id: 8, category: "sedimentary", rarity: "6.0/10", images: ["images/chert.jpg"],
+    ar: { title: "الصوان الطبقي (كوارتز + كالسيت)", sciName: "Layered Chert with Quartz & Calcite", categoryLabel: "صخر رسوبي كيميائي", location: "العقبة — منتزه الدرب", hardness: "7 / 3", streak: "أبيض", shortBefore: "عُثر عليه نظيفاً ولامعاً طبيعياً.", shortAfter: "عرق كوارتز صلب وجيب كالسيت فائر.", beforeClean: "عُثر عليه نظيفاً ولامعاً بشكل طبيعي.", afterClean: "نقطة الجذب: يجمع عرق كوارتز صلباً وجيب كالسيت يفور بالليمون.", origin: "صخر سيليسي بحري تخللته عروق كوارتز وكالسيت.", treatment: "غسيل لطيف بالماء والصابون." },
+    en: { title: "Dual-Mineral Chert (Quartz + Calcite)", sciName: "Layered Chert with Quartz & Calcite", categoryLabel: "Sedimentary Rock", location: "Aqaba — Al-Darb Park", hardness: "7 / 3", streak: "White", shortBefore: "Found naturally clean and glossy.", shortAfter: "Combines hard quartz vein & acid-reactive calcite.", beforeClean: "Found naturally clean with a white silica band.", afterClean: "Key Attraction: Combines acid-resistant quartz with fizzing calcite pocket.", origin: "Marine siliceous rock healed by quartz and calcite.", treatment: "Light washing with soapy water." }
+  },
+  { id: 9, category: "igneous", rarity: "5.5/10", images: ["images/granite-epidote.jpg"],
+    ar: { title: "الجرانيت ذو الكوارتز الضخم والفلسبار الوردي", sciName: "Pegmatitic Pink Granite with Quartz", categoryLabel: "صخر ناري جوفي", location: "العقبة — منتزه الدرب", hardness: "6-7", streak: "أبيض", shortBefore: "حجر ترابي مغبر يخفي البلورات.", shortAfter: "تداخل واضح بين الفلسبار الوردي والكوارتز.", beforeClean: "حجر ترابي مغبر يخفي وضوح البلورات.", afterClean: "نقطة الجذب: بلورات الكوارتز الرمادية الشفافة المدمجة مع الفلسبار الوردي.", origin: "تبريد بطيء للصهارة الجرانيتية في الدرع العربي.", treatment: "غسيل بالصابون وحفّ وتلميع." },
+    en: { title: "Pegmatitic Pink Granite with Quartz", sciName: "Pegmatitic Pink Granite with Quartz", categoryLabel: "Plutonic Igneous Rock", location: "Aqaba — Al-Darb Park", hardness: "6-7", streak: "White", shortBefore: "Dusty earthy granite hiding crystals.", shortAfter: "Clear intergrowth of pink feldspar & grey quartz.", beforeClean: "Dusty earthy granite cobble.", afterClean: "Key Attraction: Large translucent grey quartz crystals intergrown with salmon-pink feldspar.", origin: "Slow magma cooling in the Arabian Shield.", treatment: "Washed with soap and polished." }
+  },
+  { id: 10, category: "igneous", rarity: "6.0/10", images: ["images/granite-mafic.jpg", "images/granite-mafic-2.jpg"],
+    ar: { title: "الجرانيت البيغماتيتي ذو الكتلة السوداء والكوارتز", sciName: "Pegmatitic Granite with Mafic Enclave", categoryLabel: "صخر ناري جوفي", location: "العقبة — منتزه الدرب", hardness: "6-7", streak: "أبيض رمادي", shortBefore: "كتلة طينية سوداء ورمادية.", shortAfter: "تباين بين البيوتيت الأسود وبلورات الكوارتز.", beforeClean: "كان يبدو كأنه مجرد طينة سوداء ورمادية.", afterClean: "نقطة الجذب: التباين الحاد بين الميكا السوداء وبلورات الكوارتز.", origin: "تبريد بطيء للصهارة وتجمع المعادن المافية.", treatment: "غسيل بالماء والصابون وتلميع." },
+    en: { title: "Pegmatitic Granite with Mafic Enclave", sciName: "Pegmatitic Granite with Mafic Enclave", categoryLabel: "Plutonic Igneous Rock", location: "Aqaba — Al-Darb Park", hardness: "6-7", streak: "White-Grey", shortBefore: "Dusty black and grey mud lump.", shortAfter: "Contrast between black biotite & quartz crystals.", beforeClean: "Appeared as a dusty black and grey mud lump.", afterClean: "Key Attraction: Contrast between shiny black biotite and large quartz crystals.", origin: "Slow magma cooling causing mafic segregation.", treatment: "Washed with soapy water and polished." }
+  }
+];
+
+const academyHTML = {
+  ar: '<div class="section-header"><h2>قوانين وتعليمات اصطياد الصخور النادرة</h2><p>دليل عملي من مختبر العقبة الجيولوجي لتمييز الصخور والبلورات في الميدان:</p></div>' +
+      '<div class="guide-grid">' +
+      '<div class="guide-card gold-border"><h3>1. قوانين صيد الكوارتز البلوري الصافي</h3><ul><li><strong>قاعدة الجيب المفتوح:</strong> ابحث في تجاويف البيغماتيت الخشن حيث تنمو البلورات السداسية برؤوس حادة.</li><li><strong>زاوية الشمس:</strong> امشِ والشمس أمامك بزاوية منخفضة لالتقاط الوميض المستوي كالمرآة.</li><li><strong>تمشيط التراب:</strong> افرك التراب الناعم بجانب الجرانيت المتفتت لالتقاط البلورات الصغيرة المتحررة.</li></ul></div>' +
+      '<div class="guide-card teal-border"><h3>2. قوانين صيد الأحجار شبه الكريمة</h3><ul><li><strong>اختبار الضوء:</strong> العقيق والكالسيدوني يمرران الضوء ويُظهران شبكات داخلية دافئة.</li><li><strong>خدعة الرذاذ المائي:</strong> رش الماء على الحصى المغبرة يكشف الشفافية والألوان فوراً.</li></ul></div>' +
+      '<div class="guide-card emerald-border"><h3>3. قوانين القشور المخادعة</h3><ul><li><strong>مظهر قشر الجوز والبروكلي:</strong> الصخور النادرة تختبئ تحت قشور طينية خشنة؛ ابحث عن أي شق يكشف لوناً مختلفاً بالداخل.</li><li><strong>الوزن الثقيل:</strong> الثقل غير الطبيعي يدل على خامات الحديد أو الإبيدوت.</li></ul></div>' +
+      '</div>' +
+      '<div class="soil-box">' +
+      '<div class="soil-row"><span class="soil-swatch swatch-red">الطين الأحمر اللزج</span><div class="soil-info"><strong>دلالته:</strong> يحمي رؤوس بلورات الكوارتز السداسية داخل شقوق الجرانيت من الانكسار.</div></div>' +
+      '<div class="soil-row"><span class="soil-swatch swatch-yellow">التراب الأصفر / الأبيض الناعم</span><div class="soil-info"><strong>دلالته:</strong> ناتج تحلل الفلسبار؛ يُمسح باليد لالتقاط البلورات المتحررة أو الأحافير.</div></div>' +
+      '</div>',
+  en: '<div class="section-header"><h2>Laws & Instructions for Hunting Rare Rocks</h2><p>Practical field guide from Aqaba Geological Lab:</p></div>' +
+      '<div class="guide-grid">' +
+      '<div class="guide-card gold-border"><h3>1. Clear Quartz Hunting Laws</h3><ul><li><strong>Open Pocket Rule:</strong> Inspect cavities in coarse pegmatite where hexagonal crystals grow freely.</li><li><strong>Low Sun Angle:</strong> Walk facing low-angle sunlight to catch flat mirror-like crystal flashes.</li><li><strong>Soil Sifting:</strong> Sift fine soil next to weathered granite to recover loose crystals.</li></ul></div>' +
+      '<div class="guide-card teal-border"><h3>2. Semi-Precious Gems Laws</h3><ul><li><strong>Translucency Test:</strong> Chalcedony and agate transmit light revealing internal webs or bands.</li><li><strong>Water Mist Trick:</strong> Misting dusty pebbles reveals hidden colors instantly.</li></ul></div>' +
+      '<div class="guide-card emerald-border"><h3>3. Deceptive Crusts Rule</h3><ul><li><strong>Broccoli & Walnut Rinds:</strong> Rare minerals hide beneath rough crusts; look for cracks showing inner colors.</li><li><strong>High Specific Gravity:</strong> Unusual heaviness indicates magnetite or epidote.</li></ul></div>' +
+      '</div>' +
+      '<div class="soil-box">' +
+      '<div class="soil-row"><span class="soil-swatch swatch-red">Sticky Red Clay</span><div class="soil-info"><strong>Meaning:</strong> Cushions and protects sharp quartz crystal tips inside granite pockets.</div></div>' +
+      '<div class="soil-row"><span class="soil-swatch swatch-yellow">Fine Yellow / White Soil</span><div class="soil-info"><strong>Meaning:</strong> Decomposed feldspar clay; sift gently to find loose crystals or fossils.</div></div>' +
+      '</div>'
+};
+
+const labHTML = {
+  ar: '<div class="section-header"><h2>بروتوكول المختبر المنزلي والفحص</h2><p>كيف تفحص الحجر وتُظهر جماله الحقيقي:</p></div>' +
+      '<div class="guide-grid">' +
+      '<div class="guide-card gold-border"><h3>1. التنظيف والصقل</h3><ul><li><strong>الغسيل بالصابون والفرشاة:</strong> إزالة الطين العالق في المسام.</li><li><strong>الحفّ بالبلاطة والماء:</strong> كشف البريق الداخلي للهيماتيت والعروق المعدنية.</li></ul></div>' +
+      '<div class="guide-card teal-border"><h3>2. الصلابة والحكاكة والليمون</h3><ul><li><strong>خدش البورسلان (7):</strong> يميز الكوارتز والعقيق والإيبيدوت عن الصخور الطرية.</li><li><strong>الحكاكة والمغناطيس:</strong> الهيماتيت يترك مسحوقاً أحمر، والماجنتيت ينجذب للمغناطيس، والكالسيت يفور بالليمون.</li></ul></div>' +
+      '</div>',
+  en: '<div class="section-header"><h2>Home Lab & Testing Protocol</h2><p>How to test specimens and reveal their natural beauty:</p></div>' +
+      '<div class="guide-grid">' +
+      '<div class="guide-card gold-border"><h3>1. Cleaning & Polishing</h3><ul><li><strong>Soap & Brush:</strong> Removes clay from pores to reveal true mineral colors.</li><li><strong>Wet Slab Grinding:</strong> Exposes inner luster in hematite and veined rocks.</li></ul></div>' +
+      '<div class="guide-card teal-border"><h3>2. Hardness, Streak & Acid</h3><ul><li><strong>Porcelain Scratch (7):</strong> Separates quartz, agate, and epidote from softer minerals.</li><li><strong>Streak & Magnet:</strong> Hematite leaves a red streak, magnetite attracts magnets, and calcite fizzes with acid.</li></ul></div>' +
+      '</div>'
+};
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const root = document.getElementById('htmlRoot');
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.getElementById('langGate').classList.add('hidden');
+  updateUI();
+}
+
+document.getElementById('btnAr').onclick = function() { setLanguage('ar'); };
+document.getElementById('btnEn').onclick = function() { setLanguage('en'); };
+document.getElementById('toggleLangBtn').onclick = function() { setLanguage(currentLang === 'ar' ? 'en' : 'ar'); };
+
+function updateUI() {
+  const t = uiText[currentLang];
+  document.getElementById('topBarTitle').innerHTML = t.topBarTitle;
+  document.getElementById('topBarLoc').textContent = t.topBarLoc;
+  document.getElementById('toggleLangBtn').textContent = t.toggleBtn;
+  document.getElementById('badge1').textContent = t.badge1;
+  document.getElementById('badge2').textContent = t.badge2;
+  document.getElementById('badgeGeo').textContent = t.badgeGeo;
+  document.getElementById('heroName').innerHTML = t.heroName;
+  document.getElementById('credRow').innerHTML = t.creds.map(function(c) { return '<div class="cred-chip">' + c + '</div>'; }).join('');
+  document.getElementById('goal1Title').textContent = t.goal1Title;
+  document.getElementById('goal1Desc').textContent = t.goal1Desc;
+  document.getElementById('goal2Title').textContent = t.goal2Title;
+  document.getElementById('goal2Desc').textContent = t.goal2Desc;
+  document.getElementById('tabBtn1').textContent = t.tab1;
+  document.getElementById('tabBtn2').textContent = t.tab2;
+  document.getElementById('tabBtn3').textContent = t.tab3;
+  document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+  document.getElementById('footerText').innerHTML = t.footer;
+
+  const filterRow = document.getElementById('filterRow');
+  filterRow.innerHTML = t.filters.map(function(f) {
+    return '<button type="button" class="filter-pill ' + (f.id === currentFilter ? 'active' : '') + '" data-filter="' + f.id + '">' + f.label + '</button>';
+  }).join('');
+
+  document.querySelectorAll('.filter-pill').forEach(function(pill) {
+    pill.onclick = function() {
+      currentFilter = pill.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+      renderCards(currentFilter, document.getElementById('searchInput').value);
+    };
+  });
+
+  document.getElementById('tab-academy').innerHTML = academyHTML[currentLang];
+  document.getElementById('tab-lab').innerHTML = labHTML[currentLang];
+  renderCards(currentFilter, document.getElementById('searchInput').value);
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.onclick = function() {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  };
+});
+function setImageWithFallback(imgEl, srcPath) {
+  const base = srcPath.replace('.jpg', '');
+  const exts = ['.jpg', '.jpeg', '.png', '.JPG', '.JPEG'];
+  let attempt = 0;
+  imgEl.onerror = function() {
+    attempt++;
+    if (attempt < exts.length) {
+      this.src = base + exts[attempt];
+    } else {
+      this.onerror = null;
+      this.src = getPlaceholderSVG(base.split('/')[1]);
+    }
+  };
+  imgEl.src = base + exts[0];
+}
+
+function renderCards(filter, query) {
+  const grid = document.getElementById('rockGrid');
+  grid.innerHTML = '';
+  const q = (query || '').trim().toLowerCase();
+  const t = uiText[currentLang];
+
+  specimens.filter(function(item) {
+    const d = item[currentLang];
+    const matchCat = filter === 'all' || item.category === filter;
+    const matchQ = !q || d.title.toLowerCase().indexOf(q) > -1 || d.sciName.toLowerCase().indexOf(q) > -1 || d.beforeClean.toLowerCase().indexOf(q) > -1;
+    return matchCat && matchQ;
+  }).forEach(function(item) {
+    const d = item[currentLang];
+    let imgIdx = 0;
+    const hasMulti = item.images.length > 1;
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const navHTML = hasMulti ?
+      '<button type="button" class="slide-arrow prev" title="السابق">❮</button>' +
+      '<button type="button" class="slide-arrow next" title="التالي">❯</button>' +
+      '<span class="slide-counter">1 / ' + item.images.length + '</span>' : '';
+
+    card.innerHTML = '<div class="card-img-box"><img src="" alt="' + d.title + '" />' +
+      '<div class="img-tags"><span class="img-tag loc">' + d.location + '</span><span class="img-tag">' + t.rarityLabel + ' ' + item.rarity + '</span></div>' +
+      navHTML + '</div>' +
+      '<div class="card-body"><div class="cat-label">' + d.categoryLabel + '</div><h3 class="card-title">' + d.title + '</h3><div class="sci-name">' + d.sciName + '</div>' +
+      '<div class="ba-strip"><div class="ba-line"><span class="ba-dot-before">' + t.beforeLabel + '</span> ' + d.shortBefore + '</div><div class="ba-line"><span class="ba-dot-after">' + t.afterLabel + '</span> ' + d.shortAfter + '</div></div>' +
+      '<div class="card-footer-pills"><span class="mini-pill">' + t.hardnessLabel + ': ' + d.hardness + '</span><span class="mini-pill">' + t.streakLabel + ': ' + d.streak + '</span></div></div>';
+
+    const imgEl = card.querySelector('img');
+    setImageWithFallback(imgEl, item.images[0]);
+
+    if (hasMulti) {
+      const counterEl = card.querySelector('.slide-counter');
+      card.querySelector('.prev').onclick = function(e) {
+        e.stopPropagation();
+        imgIdx = (imgIdx - 1 + item.images.length) % item.images.length;
+        setImageWithFallback(imgEl, item.images[imgIdx]);
+        counterEl.textContent = (imgIdx + 1) + ' / ' + item.images.length;
+      };
+      card.querySelector('.next').onclick = function(e) {
+        e.stopPropagation();
+        imgIdx = (imgIdx + 1) % item.images.length;
+        setImageWithFallback(imgEl, item.images[imgIdx]);
+        counterEl.textContent = (imgIdx + 1) + ' / ' + item.images.length;
+      };
+    }
+
+    card.onclick = function() { openModal(item, imgIdx); };
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('searchInput').oninput = function(e) { renderCards(currentFilter, e.target.value); };
+
+function updateModalImage() {
+  if (!activeModalItem) return;
+  const imgEl = document.getElementById('modalImg');
+  setImageWithFallback(imgEl, activeModalItem.images[activeModalIdx]);
+  const counter = document.getElementById('modalCounter');
+  if (counter) counter.textContent = (activeModalIdx + 1) + ' / ' + activeModalItem.images.length;
+}
+
+function openModal(item, startIdx) {
+  activeModalItem = item;
+  activeModalIdx = startIdx || 0;
+  const d = item[currentLang];
+  const t = uiText[currentLang];
+
+  const wrap = document.getElementById('modalImgWrap');
+  wrap.innerHTML = '<img src="" alt="" class="modal-img" id="modalImg" />' +
+    (item.images.length > 1 ?
+      '<button type="button" class="slide-arrow prev" id="mPrev">❮</button>' +
+      '<button type="button" class="slide-arrow next" id="mNext">❯</button>' +
+      '<span class="slide-counter" id="modalCounter"></span>' : '');
+
+  updateModalImage();
+
+  if (item.images.length > 1) {
+    document.getElementById('mPrev').onclick = function() {
+      activeModalIdx = (activeModalIdx - 1 + item.images.length) % item.images.length;
+      updateModalImage();
+    };
+    document.getElementById('mNext').onclick = function() {
+      activeModalIdx = (activeModalIdx + 1) % item.images.length;
+      updateModalImage();
+    };
+  }
+
+  document.getElementById('modalCat').textContent = d.categoryLabel + ' • ' + d.location;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalSci').textContent = d.sciName;
+  document.getElementById('modalSpecs').innerHTML = '<div class="spec-bubble"><span>' + t.hardnessLabel + '</span><strong>' + d.hardness + '</strong></div><div class="spec-bubble"><span>' + t.streakLabel + '</span><strong>' + d.streak + '</strong></div><div class="spec-bubble"><span>' + t.locationLabel + '</span><strong>' + d.location + '</strong></div>';
+  document.getElementById('modalBeforeTitle').textContent = t.modalBeforeTitle;
+  document.getElementById('modalAfterTitle').textContent = t.modalAfterTitle;
+  document.getElementById('modalOriginTitle').textContent = t.modalOriginTitle;
+  document.getElementById('modalTreatTitle').textContent = t.modalTreatTitle;
+  document.getElementById('modalBefore').textContent = d.beforeClean;
+  document.getElementById('modalAfter').textContent = d.afterClean;
+  document.getElementById('modalOrigin').textContent = d.origin;
+  document.getElementById('modalTreatment').textContent = d.treatment;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+document.getElementById('closeModal').onclick = function() { document.getElementById('modalOverlay').classList.remove('open'); };
+document.getElementById('modalOverlay').onclick = function(e) { if (e.target.id === 'modalOverlay') document.getElementById('modalOverlay').classList.remove('open'); };
+
+updateUI();
+</script>
+</body>
+</html>
