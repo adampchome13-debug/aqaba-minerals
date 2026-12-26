@@ -194,27 +194,17 @@ html, body {
 }
 
 /* توسيط وتثبيت النوافذ المنبثقة (اختيار اللغة + تفاصيل الحجر) 100% داخل شاشة الهاتف */
-#langModal, .modal, [id*="modal"], [class*="modal"] {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  padding: 16px !important;
-  margin: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-}
 
-#langModal > div, .modal-content, [class*="modal-box"], [class*="modal-card"] {
+
+.lang-gate {
+  padding: 16px !important;
+}
+.lang-box, .modal-box, .modal-content {
   width: 100% !important;
-  max-width: 420px !important;
+  max-width: 400px !important;
   max-height: 88vh !important;
   overflow-y: auto !important;
-  margin: 0 auto !important;
-  padding: 20px 16px !important;
+  margin: auto !important;
   border-radius: 18px !important;
 }
 
