@@ -8,7 +8,7 @@
   <meta name="keywords" content="صخور الأردن, معادن العقبة, آدم البشايرة, أول باحث ميداني في الأردن, باحث علمي بعمر 14, مختبر العقبة الجيولوجي, الدرع العربي النوبي, كالسيدوني, كوارتز, ماجنتيت, إيبيدوت, يشب, بازلت, جرانيت, مقياس موهس, الحكاكة, علوم الأرض الصف التاسع, Jordan Rocks, Aqaba Minerals" />
   <meta name="author" content="آدم البشايرة - Adam Al-Bashayreh" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="icon" type="image/jpeg" href="logo.jpg?v=9" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg.jpe" />
 
   <script type="application/ld+json">
   {
@@ -291,7 +291,7 @@
   <nav class="navbar">
     <div class="nav-container">
       <a href="#top" class="brand-box">
-        <img src="logo.jpg?v=9" alt="شعار مختبر العقبة الجيولوجي" class="brand-logo" onerror="this.style.display='none'" />
+        <img src="logo.jpg.jpe" alt="شعار مختبر العقبة الجيولوجي" class="brand-logo" onerror="this.style.display='none'" />
         <div>
           <div class="brand-title" id="navBrand">مختبر العقبة الجيولوجي</div>
           <div class="brand-sub" id="navSub">آدم البشايرة • أرشيف الدرع العربي</div>
@@ -907,7 +907,92 @@
       var info = selectedItem[currentLang];
       document.getElementById('mohsDetail').textContent = (currentLang === 'ar') ? 'الدرجة ' + selectedItem.level + ' (' + info.min + '): ' + info.tool + ' — بالعقبة: ' + info.aqaba : 'Level ' + selectedItem.level + ' (' + info.min + '): ' + info.tool + ' — Aqaba: ' + info.aqaba;
     }
+  function translateRemainingElements(lang) {
+      var isEn = (lang === 'en');
 
+      var stats = document.getElementById('statsStrip');
+      if (stats) {
+        stats.innerHTML = isEn
+          ? '<span class="stat-pill"><strong>12</strong> Documented Specimens</span><span class="stat-pill"><strong>2</strong> Aqaba Field Sites</span><span class="stat-pill"><strong>+600M</strong> Years (Arabian Shield)</span><span class="stat-pill">Researcher: <strong>Adam Al-Bashayreh</strong></span>'
+          : '<span class="stat-pill"><strong>12</strong> عينة موثقة</span><span class="stat-pill"><strong>2</strong> مواقع بالعقبة</span><span class="stat-pill"><strong>+600M</strong> سنة (الدرع العربي)</span><span class="stat-pill">الباحث: <strong>آدم البشايرة</strong></span>';
+      }
+
+      var selectsEn = {
+        qColor: ["Pistachio or olive green", "Waxy yellow / burgundy & beige banded", "Pink / translucent white / grey", "Black / dark grey / cherry red"],
+        qLuster: ["Waxy or glassy translucent", "Metallic or sub-metallic opaque", "Crystalline vitreous or matte"],
+        qHardness: ["Yes, scratches it strongly", "No, scratches easily"],
+        qMagnet: ["No magnetic attraction", "Yes, strongly magnetic"],
+        qAcid: ["No fizzing reaction", "Yes, fizzes audibly"]
+      };
+      var selectsAr = {
+        qColor: ["أخضر فستقي أو زيتي", "أصفر شمعي / عنابي وبيج مخطط", "وردي / أبيض شفاف / رمادي", "أسود / رمادي داكن / أحمر كرزي"],
+        qLuster: ["شمعي أو زجاجي يمرر الضوء", "فلزي أو شبه فلزي معتم", "زجاجي بلوري أو مطفي"],
+        qHardness: ["نعم، تخدشه بقوة", "لا، تنخدش بسهولة"],
+        qMagnet: ["لا تنجذب", "نعم، تنجذب بقوة"],
+        qAcid: ["لا يحدث فوران", "نعم، يحدث فوران واضح"]
+      };
+      var srcMap = isEn ? selectsEn : selectsAr;
+      for (var id in srcMap) {
+        var sel = document.getElementById(id);
+        if (sel) {
+          for (var i = 0; i < sel.options.length; i++) {
+            sel.options[i].text = srcMap[id][i];
+          }
+        }
+      }
+
+      var st1H = document.getElementById('st1H'), st1P = document.getElementById('st1P');
+      var st2H = document.getElementById('st2H'), st2P = document.getElementById('st2P');
+      if (st1H && st1P && st2H && st2P) {
+        st1H.textContent = isEn ? "1. Aqaba Geology & Arabian-Nubian Shield" : "1. جيولوجيا العقبة والدرع العربي النوبي";
+        st1P.innerHTML = isEn
+          ? "Aqaba mountains belong to the <strong>Arabian-Nubian Shield</strong> (Precambrian, >600 million years old). <strong>Al-Darb Park</strong> is rich in pink granite, pegmatite veins, quartz, feldspar, and magnetite, while <strong>Al-Baraa School Park</strong> features volcanic rocks hosting translucent chalcedony and green epidosite."
+          : "تقع جبال العقبة ضمن <strong>الدرع العربي النوبي</strong> (عمر ما قبل الكمبري، أكثر من 600 مليون سنة). يغلب على <strong>منتزه الدرب</strong> صخور الجرانيت الوردي والبيغماتيت الغني بعروق الكوارتز والفلسبار وخامات الماجنتيت، بينما يتميز نطاق <strong>منتزه مدرسة البراء</strong> بالصخور النارية والبركانية التي احتضنت محاليل السيليكا لتكوّن الكالسيدوني الشفاف وصخور الإيبيدوزيت الخضراء.";
+        st2H.textContent = isEn ? "2. Field Testing Protocol (How to Identify Minerals)" : "2. بروتوكول الفحص الميداني (كيف تميّز معدنك؟)";
+        st2P.innerHTML = isEn
+          ? "• <strong>Hardness:</strong> Scratching glass or porcelain confirms Mohs 7 (Quartz, Chalcedony, Epidote).<br>• <strong>Streak:</strong> Powder color on unglazed porcelain; Hematite leaves cherry-red, Magnetite leaves black.<br>• <strong>Acid & Magnet Tests:</strong> Calcite fizzes with lemon/vinegar, while Magnetite attracts magnets strongly."
+          : "• <strong>الصلابة (Hardness):</strong> خدش الزجاج أو البورسلان يثبت صلادة 7 (الكوارتز، الكالسيدوني، الإيبيدوزيت).<br>• <strong>الحكاكة (Streak):</strong> لون مسحوق المعدن على البورسلان غير المطلي؛ الهيماتيت يترك خطاً أحمر كرزياً والماجنتيت أسود.<br>• <strong>اختبار الحمض والمغناطيس:</strong> الكالسيت يفور بالليمون/الخل، والماجنتيت يجذب المغناطيس بقوة.";
+      }
+
+      var sheetHeadings = document.querySelectorAll('#detailOverlay .sheet-sec h4');
+      var enHeads = ["1. Definition & Geological Origin", "2. Field Appearance (Before Cleaning)", "3. After Processing & Lab Tests", "4. Cleaning Protocol"];
+      var arHeads = ["1. التعريف والنشأة والعصر الجيولوجي", "2. كيف وجدته في الجبل (قبل التنظيف)", "3. كيف أصبح بعد المعالجة والاختبار", "4. بروتوكول التنظيف"];
+      for (var h = 0; h < sheetHeadings.length; h++) {
+        sheetHeadings[h].textContent = isEn ? enHeads[h] : arHeads[h];
+      }
+
+      var topBtns = document.querySelectorAll('#detailOverlay .modal-topbar button');
+      if (topBtns.length >= 2) {
+        topBtns[0].textContent = isEn ? "🔍 Free Macro Lens" : "🔍 عدسة ماكرو حرة";
+        topBtns[1].textContent = isEn ? "Close ✕" : "إغلاق ✕";
+      }
+      var actBtns = document.querySelectorAll('#detailOverlay .action-bar button');
+      if (actBtns.length >= 2) {
+        actBtns[0].textContent = isEn ? "🖨️ Print Specimen Card" : "🖨️ طباعة بطاقة العينة";
+        actBtns[1].textContent = isEn ? "📚 Copy Academic Citation" : "📚 نسخ الاقتباس العلمي";
+      }
+      var rulerSpans = document.querySelectorAll('#detailOverlay .scale-ruler span');
+      if (rulerSpans.length >= 2) {
+        rulerSpans[0].textContent = isEn ? "Reference Scale (0 – 5 cm)" : "مقياس رسم مرجعي (0 – 5 سم)";
+        rulerSpans[1].textContent = isEn ? "Click image for free 8x zoom" : "انقر على الصورة للتكبير الحر حتى 8x";
+      }
+
+      var footer = document.getElementById('footerArea');
+      if (footer) {
+        footer.innerHTML = isEn
+          ? "All Rights Reserved to <strong>Adam Al-Bashayreh</strong> (First Young Field Researcher in Jordan — Age 14) • Aqaba Geological Lab (2026)"
+          : "جميع الحقوق محفوظة لـ <strong>آدم البشايرة</strong> (أول باحث ميداني شاب في الأردن — 14 عاماً) • مختبر العقبة الجيولوجي (2026)";
+      }
+    }
+
+    var lBtn = document.getElementById('langSwitchBtn');
+    if (lBtn) {
+      lBtn.onclick = function() {
+        var nextLang = (currentLang === 'ar') ? 'en' : 'ar';
+        applyLanguage(nextLang);
+        translateRemainingElements(nextLang);
+      };
+    }
     applyLanguage('ar');
   </script>
 </body>
