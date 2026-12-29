@@ -981,7 +981,31 @@
       if (footer) {
         footer.innerHTML = isEn
           ? "All Rights Reserved to <strong>Adam Al-Bashayreh</strong> (First Young Field Researcher in Jordan — Age 14) • Aqaba Geological Lab (2026)"
-          : "جميع الحقوق محفوظة لـ <strong>آدم البشايرة</strong> (أول باحث ميداني شاب في الأردن — 14 عاماً) • مختبر العقبة الجيولوجي (2026)";
+          : "جميع الحقوق محفوظة لـ <strong>آدم البشايرة</strong> (أول باحث ميداني شاب في الأردن — 14 عاماً) • مختبر العقبة الجيولوجي (2026)"; 
+            }
+             var storyModal = document.getElementById('storyOverlay');
+      if (storyModal) {
+        var topSpan = storyModal.querySelector('.modal-topbar span');
+        var closeB = document.getElementById('closeStoryBtn');
+        var badge = storyModal.querySelector('.pioneer-badge');
+        var mainH2 = storyModal.querySelector('.sheet-body h2');
+        var secs = storyModal.querySelectorAll('.sheet-sec');
+
+        if (topSpan) topSpan.textContent = isEn ? "Researcher Story & Lab Origins" : "قصة الباحث وبدايات المختبر";
+        if (closeB) closeB.textContent = isEn ? "Close ✕" : "إغلاق ✕";
+        if (badge) badge.textContent = isEn ? "Adam Al-Bashayreh • First Young Field Researcher in Jordan (Age 14)" : "آدم البشايرة • أول باحث ميداني شاب في الأردن (14 عاماً)";
+        if (mainH2) mainH2.textContent = isEn ? "From 9th Grade Classroom to Founding Aqaba Geological Lab" : "من مقاعد الصف التاسع إلى تأسيس مختبر العقبة الجيولوجي";
+
+        if (secs.length >= 3) {
+          secs[0].querySelector('h4').textContent = isEn ? "The First Spark — 9th Grade Earth Science Class" : "الشرارة الأولى — حصة علوم الأرض في الصف التاسع";
+          secs[0].querySelector('p').textContent = isEn ? "I was an ordinary 14-year-old student until my very first 9th-grade Earth & Environmental Science class. The Rocks & Minerals unit captivated me, teaching me how to identify minerals using streak, color, luster, and cleavage." : "كنت طالباً عادياً في الرابعة عشرة من عمري، حتى جلست في أول حصة لمادة علوم الأرض والبيئة في الصف التاسع. هناك خطفتني وحدة الصخور والمعادن وتعلمت كيف أميّز بين المعادن عبر الحكاكة، واللون، والبريق، والانفصام.";
+
+          secs[1].querySelector('h4').textContent = isEn ? "First Field Expeditions in Aqaba" : "الرحلات الميدانية الأولى في العقبة";
+          secs[1].querySelector('p').textContent = isEn ? "On my first trip, I found ordinary granite and a small regular calcite crystal. On my second trip, I discovered black basalt with white veins and veined granite across Al-Darb Park and Al-Baraa School Park in Aqaba." : "في رحلتي الأولى اكتشفت الجرانيت العادي وبلورة كالسيت صغيرة منتظمة، وفي الرحلة الثانية عثرت على البازلت الأسود ذي العروق البيضاء والجرانيت المعرّق بين منتزه الدرب ومنتزه مدرسة البراء بالعقبة.";
+
+          secs[2].querySelector('h4').textContent = isEn ? "Encyclopedia Mission & Future Dream" : "رسالة الموسوعة وحلمي القادم";
+          secs[2].querySelector('p').textContent = isEn ? "I built this website as the first young field researcher in Jordan (age 14) to document my discoveries and teach students mineral testing. My next dream is to find pure hexagonal quartz crystals and banded jasper." : "بنيتُ هذا الموقع بصفتي أول باحث ميداني شاب في الأردن (بعمر 14 عاماً) لأوثّق اكتشافاتي وأعلّم الطلاب طرق فحص المعادن. أما حلمي القادم فهو العثور على بلورات كوارتز نقية وسداسية كاملة الأوجه وصخور اليشب الطبقية.";
+        }
       }
     }
 
@@ -993,6 +1017,7 @@
         translateRemainingElements(nextLang);
       };
     }
+
     applyLanguage('ar');
   </script>
 </body>
