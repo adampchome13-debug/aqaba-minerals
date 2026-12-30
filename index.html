@@ -602,7 +602,7 @@
     function loadImgSafe(imgEl, basePath) {
       var dotPos = basePath.lastIndexOf('.');
       var stem = (dotPos > -1) ? basePath.substring(0, dotPos) : basePath;
-      var exts = ['.jpg', '.jpeg', '.png', '.JPG', '.JPEG'];
+     var exts = ['.jpg', '.jpeg', '.jpeg.jpeg', '.jpg.jpeg', '.png', '.webp', '.JPG', '.JPEG'];
       var idx = 0;
       imgEl.onerror = function() {
         idx++;
